@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terminal de Transportes Libertadores – Yopal</title>
+  <meta name="description" content="Consulta empresas vinculadas, rutas, horarios, costos y cotiza en línea en la Terminal de Transportes Libertadores – Yopal." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="wrap">
+    <nav class="nav card" aria-label="Navegación principal">
+      <div class="brand" aria-label="Marca">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Terminal de Transportes Libertadores – Yopal</span>
+      </div>
+      <div class="grow"></div>
+      <button class="hamburger" aria-label="Abrir menú" id="btnMenu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu" id="menu" role="menubar">
+        <a href="#inicio" role="menuitem">Inicio</a>
+        <a href="#empresas" role="menuitem">Empresas</a>
+        <a href="#rutas" role="menuitem">Rutas y Horarios</a>
+        <a href="#costos" role="menuitem">Costos y Cotización</a>
+        <a href="#contacto" role="menuitem">Contacto</a>
+      </div>
+      <button class="cta" onclick="document.getElementById('costos').scrollIntoView({behavior:'smooth'})">Cotizar ahora</button>
+    </nav>
+  </header>
+
+  <main id="inicio" class="wrap card hero" aria-labelledby="hero-title">
+    <section>
+      <h1 id="hero-title">Viaja seguro y a tiempo</h1>
+      <p class="muted">
+        Consulta empresas vinculadas, rutas, horarios y costos. <br />
+        Solicita tu cotización en línea de forma rápida.
+      </p>
+      <div class="hero-cta">
+        <button class="btn" onclick="document.getElementById('rutas').scrollIntoView({behavior:'smooth'})">Ver rutas disponibles</button>
+      </div>
+    </section>
+    <aside class="ph" aria-label="Imagen ilustrativa de la terminal">Imagen / Ilustración de la terminal</aside>
+  </main>
+
+  <section id="empresas" class="wrap section card" aria-labelledby="empresas-title">
+    <h2 id="empresas-title">Empresas vinculadas</h2>
+    <div class="grid-emp">
+      <article class="card emp-card" aria-label="Empresa 1">
+        <div class="emp-logo" aria-hidden="true"></div>
+        <div class="emp-meta">
+          <strong>Empresa 1</strong><br />
+          <small>Tel: (608) 7xx xx xx · contacto@empresa1.com</small>
+        </div>
+        <button class="btn-link" type="button">Ver más</button>
+      </article>
+      <article class="card emp-card" aria-label="Empresa 2">
+        <div class="emp-logo" aria-hidden="true"></div>
+        <div class="emp-meta">
+          <strong>Empresa 2</strong><br />
+          <small>Tel: (608) 7xx xx xx · contacto@empresa2.com</small>
+        </div>
+        <button class="btn-link" type="button">Ver más</button>
+      </article>
+      <article class="card emp-card" aria-label="Empresa 3">
+        <div class="emp-logo" aria-hidden="true"></div>
+        <div class="emp-meta">
+          <strong>Empresa 3</strong><br />
+          <small>Tel: (608) 7xx xx xx · contacto@empresa3.com</small>
+        </div>
+        <button class="btn-link" type="button">Ver más</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="rutas" class="wrap section card" aria-labelledby="rutas-title">
+    <h2 id="rutas-title">Rutas y horarios</h2>
+    <div class="table">
+      <table role="table" aria-describedby="rutas-help">
+        <thead>
+          <tr>
+            <th scope="col">Destino</th>
+            <th scope="col">Hora de salida</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Costo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bogotá</td><td>08:30 AM</td><td class="badge-ok">En horario</td><td>$ 120.000</td></tr>
+          <tr><td>Tunja</td><td>10:00 AM</td><td class="badge-warn">Retrasado</td><td>$ 80.000</td></tr>
+          <tr><td>Villavicencio</td><td>01:15 PM</td><td class="badge-ok">En horario</td><td>$ 95.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="costos" class="wrap section">
+    <div class="cols-2">
+      <form class="card form" aria-labelledby="cot-title" onsubmit="return validarCotizacion(event)">
+        <h2 id="cot-title">Costos y cotización</h2>
+        <div class="field"><label for="origen">Origen</label><input id="origen" name="origen" required /></div>
+        <div class="field"><label for="destino">Destino</label><input id="destino" name="destino" required /></div>
+        <div class="field"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" required /></div>
+        <div class="field"><label for="correo">Correo</label><input id="correo" name="correo" type="email" required /></div>
+        <button class="btn" type="submit">Solicitar cotización</button>
+      </form>
+      <form class="card form" aria-labelledby="con-title" onsubmit="return validarContacto(event)">
+        <h2 id="con-title">Contacto</h2>
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" required /></div>
+        <div class="field"><label for="email">Correo</label><input id="email" name="email" type="email" required /></div>
+        <div class="field"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje"></textarea></div>
+        <button class="btn" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div class="foot card">
+      <div>© Terminal de Transportes Libertadores – Yopal</div>
+      <div><a href="#">Políticas de privacidad</a> • <a href="#">Términos y condiciones</a></div>
+    </div>
+  </footer>
+
+  <script>
+    function validarCotizacion(e){
+      e.preventDefault();
+      alert("Cotización enviada. Recibirás confirmación en tu correo.");
+      e.target.reset();
+      return false;
+    }
+    function validarContacto(e){
+      e.preventDefault();
+      alert("Gracias por contactarnos. Te responderemos pronto.");
+      e.target.reset();
+      return false;
+    }
+    document.getElementById('btnMenu')?.addEventListener('click', ()=>{
+      const menu=document.getElementById('menu');menu.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
